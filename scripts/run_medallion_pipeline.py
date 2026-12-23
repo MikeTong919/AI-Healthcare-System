@@ -137,7 +137,8 @@ def run_medallion_pipeline():
     print("Storage optimized: Completed Compaction and Vacuum on Silver Table.")
 
     # Print transaction history details
-    history = dt_silver.history()
+    # history() returns a list in older deltalake releases and a generator in newer ones
+    history = list(dt_silver.history())
     print("\n--- DELTA AUDIT COMPLIANCE REPORT (Silver Table) ---")
     for event in history[:3]:
         print(f"Version: {event.get('version')} | Action: {event.get('operation')} | Timestamp: {event.get('timestamp')}")

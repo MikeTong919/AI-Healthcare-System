@@ -6,6 +6,12 @@ from fastapi.responses import FileResponse
 
 from backend import main
 
+# backend.main only registers the SPA route when the frontend has been built
+pytestmark = pytest.mark.skipif(
+    not hasattr(main, "serve_frontend"),
+    reason="frontend/dist is missing; run `npm run build` in frontend/ first",
+)
+
 
 @pytest.mark.asyncio
 async def test_spa_catchall_rejects_decoded_path_traversal():

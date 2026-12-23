@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -56,8 +57,10 @@ def test_backup_readiness_reports_required_evidence_without_secrets(monkeypatch)
     monkeypatch.setenv("BACKUP_PROVIDER", "managed-postgres")
     monkeypatch.setenv("BACKUP_STORAGE_REGION", "ap-south-1")
     monkeypatch.setenv("BACKUP_RETENTION_DAYS", "35")
-    monkeypatch.setenv("BACKUP_LAST_SUCCESS_AT", "2026-07-27T10:00:00+00:00")
-    monkeypatch.setenv("BACKUP_RESTORE_TESTED_AT", "2026-07-01T10:00:00+00:00")
+    # Relative dates: a fixed date goes stale once it is older than RESTORE_TEST_MAX_AGE_DAYS
+    now = datetime.now(timezone.utc)
+    monkeypatch.setenv("BACKUP_LAST_SUCCESS_AT", (now - timedelta(days=1)).isoformat())
+    monkeypatch.setenv("BACKUP_RESTORE_TESTED_AT", (now - timedelta(days=30)).isoformat())
     monkeypatch.setenv("BACKUP_ENCRYPTION_ENABLED", "true")
     monkeypatch.setenv("BACKUP_OWNER_CONTACT", "ops-on-call")
     monkeypatch.setenv("BACKUP_RUNBOOK_URL", "https://docs.example.invalid/runbooks/backup")
