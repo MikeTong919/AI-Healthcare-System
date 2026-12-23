@@ -1,3 +1,4 @@
+> **Credit:** This repository is a copy of [pavanbadempet/AI-Healthcare-System](https://github.com/pavanbadempet/AI-Healthcare-System). All credit for the original work goes to its authors and contributors.
 
 <div align="center">
 
